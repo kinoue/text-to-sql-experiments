@@ -1,0 +1,22 @@
+# Settings for: mlx_lm.lora -c lora_config.yaml
+
+model: mlx-community/Qwen2.5-1.5B-Instruct-4bit
+train: true
+data: data               # folder holding train.jsonl and valid.jsonl
+adapter_path: adapters   # where the trained LoRA weights are saved
+
+fine_tune_type: lora
+mask_prompt: true        # compute loss on the SQL answer only, not the prompt
+num_layers: 16           # how many transformer blocks get LoRA adapters
+
+batch_size: 8
+iters: 600               # 600 x 8 = 4,800 examples, about one pass over the data
+learning_rate: 1e-4
+
+steps_per_report: 20     # print training loss every 20 steps
+steps_per_eval: 100      # print validation loss every 100 steps
+
+lora_parameters:
+  rank: 8                # size of the low-rank update matrices
+  scale: 20.0            # how strongly the update is added to the frozen weights
+  dropout: 0.0
